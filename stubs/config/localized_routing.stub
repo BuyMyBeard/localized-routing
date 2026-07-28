@@ -1,0 +1,23 @@
+import app from "@adonisjs/core/services/app";
+import { defineConfig } from "adonisjs-localized-routing";
+
+export default defineConfig({
+  edge: {
+    shareI18n: true,
+    routeHelperName: 'localizedUrlFor',
+    signedRouteHelperName: 'localizedSignedUrlFor',
+  },
+  localeParam: 'locale',
+  preference: {
+    cookieName: 'locale',
+    refererFallbackUrl: (locale) => `/${locale}`,
+    cookie: {
+      secure: app.inProduction,
+    }
+  },
+  redirect: {
+    enabled: true,
+    methods: ['GET', 'HEAD'],
+    preserveQueryString: true,
+  },
+})

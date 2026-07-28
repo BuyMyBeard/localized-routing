@@ -1,7 +1,8 @@
 {
-  "name": "pkg-starter-kit",
-  "description": "",
-  "version": "0.0.0",
+  "name": "adonisjs-localized-routing",
+  "description": "Locale-prefixed routing, redirects, and i18n helpers for AdonisJS",
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.9.0",
   "engines": {
     "node": ">=24.0.0"
   },
@@ -14,7 +15,9 @@
   "main": "build/index.js",
   "exports": {
     ".": "./build/index.js",
-    "./types": "./build/src/types.js"
+    "./types": "./build/src/types.js",
+    "./localized_routing_provider": "./build/providers/localized_routing_provider.js",
+    "./localized_routing_middleware": "./build/src/localized_routing_middleware.js"
   },
   "scripts": {
     "copy:templates": "copyfiles \"stubs/**/*.stub\" build",
@@ -22,23 +25,24 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "quick:test": "node --import=@poppinss/ts-exec --enable-source-maps bin/test.ts",
-    "pretest": "npm run lint",
-    "test": "c8 npm run quick:test",
-    "precompile": "npm run lint",
+    "pretest": "pnpm lint",
+    "test": "c8 pnpm quick:test",
+    "precompile": "pnpm lint",
     "compile": "tsdown && tsc --emitDeclarationOnly --declaration",
-    "postcompile": "npm run copy:templates",
-    "build": "npm run compile",
+    "postcompile": "pnpm copy:templates",
+    "build": "pnpm compile",
     "release": "release-it",
-    "version": "npm run build",
-    "prepublishOnly": "npm run build"
+    "version": "pnpm build",
+    "prepublishOnly": "pnpm build"
   },
   "keywords": [],
-  "author": "",
+  "author": "BuyMyBeard",
   "license": "MIT",
   "devDependencies": {
-    "@adonisjs/assembler": "^8.0.0",
-    "@adonisjs/core": "^7.0.1",
+    "@adonisjs/assembler": "^8.4.0",
+    "@adonisjs/core": "^7.0.0",
     "@adonisjs/eslint-config": "^3.0.0",
+    "@adonisjs/i18n": "^3.0.0",
     "@adonisjs/prettier-config": "^1.4.5",
     "@adonisjs/tsconfig": "^2.0.0",
     "@japa/assert": "^4.2.0",
@@ -56,8 +60,10 @@
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
+    "@adonisjs/assembler": "^8.0.0",
     "@adonisjs/core": "^7.0.0",
-    "@adonisjs/assembler": "^8.0.0"
+    "@adonisjs/i18n": "^3.0.0",
+    "edge.js": "^6.4.0"
   },
   "peerDependenciesMeta": {
     "@adonisjs/assembler": {
@@ -71,7 +77,10 @@
   "tsdown": {
     "entry": [
       "./index.ts",
-      "./configure.ts"
+      "./configure.ts",
+      "./providers/localized_routing_provider.ts",
+      "./src/localized_routing_middleware.ts",
+      "./src/types.ts"
     ],
     "outDir": "./build",
     "clean": true,
@@ -80,7 +89,7 @@
     "fixedExtension": false,
     "dts": false,
     "treeshake": false,
-    "sourcemaps": false,
+    "sourcemap": true,
     "target": "esnext"
   },
   "release-it": {
