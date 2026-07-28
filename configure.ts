@@ -21,4 +21,14 @@ export async function configure(command: Configure) {
    */
   await codemods.updateRcFile((rcFile) => {
     rcFile.addProvider('adonisjs-localized-routing/localized_routing_provider')
-  
+  })
+
+  /**
+   * Register middleware
+   */
+  await codemods.registerMiddleware('router', [
+    {
+      path: 'adonisjs-localized-routing/localized_routing_middleware',
+    },
+  ])
+}
