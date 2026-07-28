@@ -7,9 +7,7 @@ export async function configure(command: Configure) {
   /**
    * Add i18n package if not already installed
    */
-  await codemods.installPackages([
-    {name: '@adonisjs/i18n', isDevDependency: false}
-  ])
+  await codemods.installPackages([{ name: '@adonisjs/i18n', isDevDependency: false }])
 
   /**
    * Publish config file
