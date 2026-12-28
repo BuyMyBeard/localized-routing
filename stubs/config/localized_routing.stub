@@ -1,3 +1,5 @@
+{{{ exports({ to: app.configPath('localized_routing.ts') }) }}}
+
 import app from "@adonisjs/core/services/app";
 import { defineConfig } from "adonisjs-localized-routing";
 
@@ -10,7 +12,7 @@ export default defineConfig({
   localeParam: 'locale',
   preference: {
     cookieName: 'locale',
-    refererFallbackUrl: (locale) => `/${locale}`,
+    refererFallbackUrl: (locale) => '/' + locale,
     cookie: {
       secure: app.inProduction,
     }

@@ -24,7 +24,7 @@ export async function configure(command: Configure) {
   /**
    * Register middleware
    */
-  await codemods.registerMiddleware('router', [
+  await codemods.registerMiddleware('server', [
     {
       path: 'adonisjs-localized-routing/localized_routing_middleware',
     },
