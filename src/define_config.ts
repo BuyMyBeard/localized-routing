@@ -27,7 +27,7 @@ export function defineConfig(config: LocalizedRoutingConfig): ResolvedLocalizedR
     edge: {
       routeHelperName: edge.routeHelperName ?? 'localizedUrlFor',
       signedRouteHelperName: edge.signedRouteHelperName ?? 'localizedSignedUrlFor',
-      shareI18n: true,
+      shareI18n: edge.shareI18n ?? true,
     },
   } satisfies ResolvedLocalizedRoutingConfig
 }

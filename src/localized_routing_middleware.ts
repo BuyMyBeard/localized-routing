@@ -47,10 +47,11 @@ export default class LocalizedRoutingMiddleware {
       const fakeRoute = `/${defaultLocale}${url}`
       const res = router.match(fakeRoute, method, request.parsedUrl.shouldDecodeParam, hostname)
       if (res) {
-        return ctx.response
-          .redirect()
-          .withQs()
-          .toPath(`/${this.getFallbackLocale(request)}${url}`)
+        const redirect = ctx.response.redirect()
+        if (config.redirect.preserveQueryString) {
+          return redirect.withQs().toPath(`/${this.getFallbackLocale(request)}${url}`)
+        }
+        return redirect.toPath(`/${this.getFallbackLocale(request)}${url}`)
       }
     }
     if (!locale) {
@@ -66,11 +67,19 @@ export default class LocalizedRoutingMiddleware {
       }
       view.share({
         [config.edge.routeHelperName]: (...args: any[]) =>
-          localizedUrlFor(locale, router.urlBuilder.urlFor, ...args),
-      })
-      view.share({
-        [config.edge.routeHelperName]: (...args: any[]) =>
-          localizedUrlFor(locale, router.urlBuilder.urlFor, ...args),
+          localizedUrlFor(
+            locale,
+            config.localeParam,
+            router.urlBuilder.urlFor.bind(router.urlBuilder),
+            ...args
+          ),
+        [config.edge.signedRouteHelperName]: (...args: any[]) =>
+          localizedUrlFor(
+            locale,
+            config.localeParam,
+            router.urlBuilder.signedUrlFor.bind(router.urlBuilder),
+            ...args
+          ),
       })
     }
 
@@ -104,13 +113,18 @@ function isIn<T>(values: readonly T[], x: any): x is T {
   return values.includes(x)
 }
 
-function localizedUrlFor(locale: string, func: any, ...args: any[]) {
+function localizedUrlFor(
+  locale: string,
+  localeParam: string,
+  func: (...args: any[]) => any,
+  ...args: any[]
+) {
   let routeParams: any = args[1]
 
   if (Array.isArray(routeParams)) {
     routeParams = [locale, ...routeParams]
-  } else if (routeParams) {
-    routeParams = { lang: locale, ...routeParams }
+  } else if (routeParams && typeof routeParams === 'object') {
+    routeParams = { ...routeParams, [localeParam]: locale }
   } else {
     routeParams = [locale]
   }
