@@ -1,10 +1,13 @@
 import type { LocalizedRoutingConfig, ResolvedLocalizedRoutingConfig } from './types.ts'
 
 export function defineConfig(config: LocalizedRoutingConfig): ResolvedLocalizedRoutingConfig {
-  const { redirect, preference, edge } = config
+  const { redirect, preference, edge, validation } = config
   const cookie = preference?.cookie
   return {
     localeParam: config.localeParam ?? 'locale',
+    validation: {
+      enabled: validation.enabled ?? false,
+    },
     redirect: {
       enabled: redirect.enabled ?? true,
       methods: redirect.methods ?? ['GET', 'HEAD'],

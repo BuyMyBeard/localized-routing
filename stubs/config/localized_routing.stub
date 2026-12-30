@@ -10,12 +10,15 @@ export default defineConfig({
     signedRouteHelperName: 'localizedSignedUrlFor',
   },
   localeParam: 'locale',
+  validation: {
+    enabled: true,
+  },
   preference: {
     cookieName: 'locale',
     refererFallbackUrl: (locale) => '/' + locale,
     cookie: {
       secure: app.inProduction,
-    }
+    },
   },
   redirect: {
     enabled: true,

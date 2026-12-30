@@ -1,7 +1,7 @@
 import type { ApplicationService } from '@adonisjs/core/types'
 import LocalizedRoutingMiddleware from '../src/localized_routing_middleware.ts'
 import type { ResolvedLocalizedRoutingConfig } from '../src/types.ts'
-import { type HttpContext, type RouteGroup, Router } from '@adonisjs/core/http'
+import { type HttpContext, RequestValidator, type RouteGroup, Router } from '@adonisjs/core/http'
 import { RuntimeException } from '@adonisjs/core/exceptions'
 import type { I18nManager } from '@adonisjs/i18n'
 import type { RouteMatcher } from '@adonisjs/core/types/http'
@@ -98,6 +98,12 @@ export default class LocalizedRoutingProvider {
       this.#setLocalePreferenceCookie(ctx, locale)
       return this.#redirectToNewLocale(ctx, locale)
     })
+
+    if (config.validation.enabled) {
+      RequestValidator.messagesProvider = (ctx) => {
+        return ctx.i18n.createMessagesProvider()
+      }
+    }
   }
 
   async boot() {

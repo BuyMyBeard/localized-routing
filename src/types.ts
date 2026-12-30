@@ -12,6 +12,10 @@ type LocalePreferenceConfig = {
   refererFallbackUrl: (locale: string) => string
 }
 
+export type ValidationConfig = {
+  enabled: boolean
+}
+
 type RedirectConfig = {
   enabled: boolean
   methods: readonly ('GET' | 'HEAD')[]
@@ -26,6 +30,7 @@ type EdgeConfig = {
 
 export type ResolvedLocalizedRoutingConfig = {
   localeParam: string
+  validation: ValidationConfig
   redirect: RedirectConfig
   preference: ResolvedLocalePreferenceConfig
   edge: EdgeConfig
@@ -33,6 +38,7 @@ export type ResolvedLocalizedRoutingConfig = {
 
 export type LocalizedRoutingConfig = {
   localeParam: string
+  validation: Partial<ValidationConfig>
   redirect: Partial<RedirectConfig>
   preference: LocalePreferenceConfig
   edge: Partial<EdgeConfig>
